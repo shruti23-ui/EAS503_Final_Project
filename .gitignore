@@ -4,17 +4,14 @@ venv/
 env/
 eas/
 
-# Python
+# Python and Jupyter
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 
 # Secrets
 key.txt
 .env
-
-# Generated outputs (rebuild with build_database.py and analysis.py)
-*.db
-charts/
 
 # Editors and OS
 .vscode/

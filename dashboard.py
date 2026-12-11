@@ -4,7 +4,7 @@ Run `python dashboard.py` and open http://127.0.0.1:8050 in a browser.
 """
 from dash import ALL, Dash, Input, Output, State, ctx, dcc, html
 
-import content
+import core
 
 GRAPH_CONFIG = {"displayModeBar": False, "responsive": True}
 NAV_ITEMS = [
@@ -17,7 +17,7 @@ NAV_ITEMS = [
     ("method", "Method"),
 ]
 
-DATA = content.load_data()
+DATA = core.load_data()
 
 
 # ---------------------------------------------------------------- page sections
@@ -37,15 +37,15 @@ def navbar():
 def hero():
     return html.Header(id="top", className="hero", children=html.Div(className="hero-inner", children=[
         html.Div(className="eyebrow eyebrow-dark", children=[
-            html.Span(className="dot"), f"YouTube content analysis · Data collected {content.DATA_COLLECTED}",
+            html.Span(className="dot"), f"YouTube content analysis · Data collected {core.DATA_COLLECTED}",
         ]),
-        html.H1(content.TITLE),
-        html.P(content.SUBTITLE, className="lede"),
+        html.H1(core.TITLE),
+        html.P(core.SUBTITLE, className="lede"),
         html.Div(className="stats", children=[
             html.Div(className="stat", children=[
                 html.Div(value, className="stat-value"),
                 html.Div(label, className="stat-label"),
-            ]) for value, label in content.stats(DATA)
+            ]) for value, label in core.stats(DATA)
         ]),
     ]))
 
@@ -56,7 +56,7 @@ def highlights():
             html.Div(label, className="highlight-label"),
             html.Div(value, className="highlight-value"),
             html.Div(detail, className="highlight-detail"),
-        ]) for label, value, detail, anchor in content.highlights(DATA)
+        ]) for label, value, detail, anchor in core.highlights(DATA)
     ])
 
 
@@ -80,7 +80,7 @@ def chart_card(section):
 
 def data_card():
     definitions = []
-    for term, description in content.data_notes():
+    for term, description in core.data_notes():
         definitions += [html.Dt(term), html.Dd(description)]
     return html.Section(className="card", children=[
         card_tag("i", "About the data"),
@@ -103,12 +103,12 @@ def explorer():
             html.Div(className="filter-row", children=[
                 html.Div("Topic", className="filter-label"),
                 html.Div([chip_button("topic-chip", value, label)
-                          for value, label in content.topic_options(DATA).items()], className="chips"),
+                          for value, label in core.topic_options(DATA).items()], className="chips"),
             ]),
             html.Div(className="filter-row", children=[
                 html.Div("Rank by", className="filter-label"),
                 html.Div([chip_button("rank-option", value, label)
-                          for value, label in content.RANK_OPTIONS.items()], className="segmented"),
+                          for value, label in core.RANK_OPTIONS.items()], className="segmented"),
             ]),
         ]),
         dcc.Store(id="explorer-state", data={"topic": "all", "rank": "views"}),
@@ -129,14 +129,14 @@ def method_section():
     return html.Section(id="method", className="card card-wide card-formula", children=[
         card_tag("07", "Method"),
         html.H2("How engagement rate is calculated", className="card-title"),
-        html.P(content.FORMULA_INTRO, className="card-subtitle"),
+        html.P(core.FORMULA_INTRO, className="card-subtitle"),
         html.Div(className="formula", children=[
             formula_operator("("), formula_token("Likes"), formula_operator("+"), formula_token("Comments"),
             formula_operator(")"), formula_operator("÷"), formula_token("Views"), formula_operator("× 100"),
             formula_operator("="), html.Span("Engagement rate", className="formula-result"),
         ]),
         html.Div(id="worked-example", className="worked-example"),
-        html.Ul([html.Li(note) for note in content.method_notes(DATA)], className="method-notes"),
+        html.Ul([html.Li(note) for note in core.method_notes(DATA)], className="method-notes"),
     ])
 
 
@@ -170,14 +170,14 @@ app.layout = html.Div(children=[
     html.Div(className="page", children=[
         highlights(),
         html.Main(className="grid", children=[
-            *[chart_card(section) for section in content.chart_sections(DATA)],
+            *[chart_card(section) for section in core.chart_sections(DATA)],
             data_card(),
             explorer(),
             method_section(),
         ]),
         html.Footer(className="footer", children=[
-            html.Span(f"EAS 503 Final Project · {content.TEAM}"),
-            html.Span(f"Data: YouTube Data API v3 · Collected {content.DATA_COLLECTED}"),
+            html.Span(f"EAS 503 Final Project · {core.TEAM}"),
+            html.Span(f"Data: YouTube Data API v3 · Collected {core.DATA_COLLECTED}"),
         ]),
     ]),
 ])
@@ -205,7 +205,7 @@ def select_filter(_topic_clicks, _rank_clicks, state):
     Input("explorer-state", "data"),
 )
 def render_explorer(state):
-    videos, note = content.explore_videos(DATA, state["topic"], state["rank"])
+    videos, note = core.explore_videos(DATA, state["topic"], state["rank"])
     top_rate = videos["engagement"].max() if len(videos) else 1
 
     header = html.Thead(html.Tr([
@@ -216,11 +216,11 @@ def render_explorer(state):
     body = html.Tbody([
         html.Tr([
             html.Td(rank, className="num rank"),
-            html.Td(html.A(row.title, href=content.youtube_url(row.video_id),
+            html.Td(html.A(row.title, href=core.youtube_url(row.video_id),
                            target="_blank", rel="noopener noreferrer"), className="title"),
             html.Td(row.channel_name, className="muted"),
-            html.Td(content.duration(row.duration_sec), className="num muted"),
-            html.Td(content.compact(row.view_count), className="num"),
+            html.Td(core.duration(row.duration_sec), className="num muted"),
+            html.Td(core.compact(row.view_count), className="num"),
             html.Td(className="eng", children=html.Div(className="eng-cell", children=[
                 html.Div(className="eng-track", children=html.Div(
                     className="eng-fill", style={"width": f"{row.engagement / top_rate * 100:.0f}%"})),
@@ -230,7 +230,7 @@ def render_explorer(state):
         for rank, row in enumerate(videos.itertuples(), start=1)
     ])
 
-    example = content.worked_example(videos)
+    example = core.worked_example(videos)
     example_children = None if example is None else [
         html.Div(f"Worked example: #{example['rank']} in the explorer above", className="worked-label"),
         html.Div(example["title"], className="worked-title"),
