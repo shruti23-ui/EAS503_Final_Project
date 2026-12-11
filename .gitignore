@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+eas/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Secrets
+key.txt
+.env
+
+# Generated outputs (rebuild with build_database.py and analysis.py)
+*.db
+charts/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
