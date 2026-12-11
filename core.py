@@ -1,7 +1,7 @@
 """Shared logic for the two dashboards (dashboard.py and streamlit_app.py).
 
 Data loading, chart styling, key insights and the video explorer live here so both apps
-show exactly the same content. The database itself is built by analysis.ipynb.
+show exactly the same content. The database itself is built by EAS503_Final_Project.ipynb.
 
 Engagement rate = (likes + comments) per 100 views.
 """
@@ -90,7 +90,7 @@ SQL = {
 
 def load_data():
     if not DB_PATH.exists():
-        raise SystemExit(f"Database not found at {DB_PATH}. Run analysis.ipynb to build it.")
+        raise SystemExit(f"Database not found at {DB_PATH}. Run EAS503_Final_Project.ipynb to build it.")
     with closing(sqlite3.connect(DB_PATH)) as conn:
         data = {name: pd.read_sql(query, conn) for name, query in SQL.items()}
     data["overview"] = data["overview"].iloc[0].to_dict()
