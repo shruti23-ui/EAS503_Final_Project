@@ -24,19 +24,26 @@ Engagement rate = (likes + comments) ÷ views × 100.
 ├── data/
 │   └── youtube_mined_raw.csv   Raw dataset (collected December 4, 2026)
 ├── assets/
-│   ├── style.css               Dashboard stylesheet
+│   ├── style.css               Dashboard stylesheet (shared by both apps)
+│   ├── streamlit.css           Streamlit-specific style adjustments
 │   ├── nav.js                  Highlights the active section in the navigation bar
 │   └── favicon.svg             Browser tab icon
+├── .streamlit/config.toml      Streamlit theme
 ├── collect_data.py             Collects fresh data from the YouTube Data API (optional)
 ├── build_database.py           Normalizes the CSV into data/youtube.db (7 tables, 3NF)
 ├── inspect_database.py         Prints a preview of every table
 ├── analysis.py                 Answers the five questions; exports charts to charts/
-├── dashboard.py                Interactive dashboard at http://127.0.0.1:8050
-├── queries.py                  SQL shared by the analysis and the dashboard
+├── dashboard.py                Dash app at http://127.0.0.1:8050
+├── streamlit_app.py            Streamlit app (for Streamlit Community Cloud)
+├── content.py                  Dashboard content shared by both apps
+├── queries.py                  SQL shared by the analysis and the dashboards
 ├── figures.py                  Shared chart styling
 ├── config.py                   File paths
 └── requirements.txt
 ```
+
+The dashboard is available in two equivalent versions: a Dash app and a Streamlit app.
+Both render the same charts, insights and video explorer from `content.py`.
 
 ## Getting started
 
@@ -57,6 +64,23 @@ python dashboard.py
 ```
 
 Then open http://127.0.0.1:8050. Stop the server with `Ctrl+C`.
+
+To run the Streamlit version instead:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Both apps build `data/youtube.db` automatically from the CSV if it does not exist yet.
+
+## Deploying to Streamlit Community Cloud
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Repository: `shruti23-ui/EAS503_Final_Project`, branch: `main`, main file: `streamlit_app.py`.
+4. Under **Advanced settings**, choose Python 3.12, then click **Deploy**.
+
+The app gets a public `*.streamlit.app` URL that anyone can open.
 
 `python inspect_database.py` prints the row count and a sample of each table.
 

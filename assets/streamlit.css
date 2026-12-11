@@ -1,0 +1,96 @@
+/* Streamlit-specific adjustments layered on top of style.css. */
+
+header[data-testid="stHeader"],
+[data-testid="stDecoration"],
+footer[data-testid="stFooter"] {
+  display: none;
+}
+
+.stApp {
+  background: var(--bg);
+  font-family: var(--font);
+}
+
+.block-container {
+  max-width: 1280px;
+  padding: 0 32px 32px;
+}
+
+/* Full-bleed hero inside Streamlit's centered column */
+.st-hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.st-hero .hero-inner {
+  max-width: 1216px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.highlights {
+  margin-bottom: 12px;
+}
+
+/* Cards built from bordered containers */
+[class*="st-key-card-"] {
+  background: var(--surface);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm);
+  padding: 26px 26px 22px !important;
+  flex: 1 1 auto;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Keep each "Key insight" box pinned to the bottom of its card */
+[class*="st-key-card-"] > [data-testid="stElementContainer"]:has(.insight) {
+  margin-top: auto;
+}
+
+[class*="st-key-card-"]:hover {
+  box-shadow: var(--shadow-md);
+}
+
+[class*="st-key-card-"] .card-title {
+  padding: 0;
+}
+
+.st-key-card-method {
+  background:
+    radial-gradient(600px 240px at 100% 0%, rgba(42, 120, 214, 0.08), transparent 70%),
+    var(--surface);
+}
+
+/* Equal-height cards in each row */
+[data-testid="stHorizontalBlock"] {
+  align-items: stretch;
+}
+
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"] {
+  height: 100%;
+}
+
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] {
+  flex: 1 1 auto;
+}
+
+/* Widget labels match the dashboard's filter labels */
+[data-testid="stWidgetLabel"] p {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .block-container {
+    padding: 0 16px 24px;
+  }
+
+  .st-hero .hero-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
