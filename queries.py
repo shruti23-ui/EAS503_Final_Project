@@ -42,8 +42,10 @@ def length_bucket(seconds):
 
 
 def connect():
+    """Open the database, building it from the raw CSV first if it does not exist yet."""
     if not DB_PATH.exists():
-        raise SystemExit(f"Database not found at {DB_PATH}. Run `python build_database.py` first.")
+        import build_database
+        build_database.main()
     return sqlite3.connect(DB_PATH)
 
 
