@@ -1,8 +1,8 @@
 # What Makes Tech Videos Succeed on YouTube?
 
-An end-to-end analysis of engagement on technical YouTube content: data mined from the
-YouTube Data API v3, a normalized SQLite database, SQL analysis verified in pandas, and an
-interactive dashboard.
+An end-to-end analysis of engagement on technical YouTube content: data mined from the 
+YouTube Data API v3, a normalized SQLite database, SQL analysis verified in pandas, and an 
+interactive dashboard
 
 **Live dashboard:** https://eas503project.streamlit.app/
 
